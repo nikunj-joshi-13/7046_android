@@ -14,8 +14,16 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         setContentView(R.layout.activity_main);
-        findViewById(R.id.s).setOnClickListener(v -> {
-            Toast.makeText(this, ((EditText) findViewById(R.id.e)).getText().toString(), Toast.LENGTH_SHORT).show();
-        });
+        log("onCreate");
+    }
+    @Override protected void onStart() { super.onStart(); log("onStart"); }
+    @Override protected void onResume() { super.onResume(); log("onResume"); }
+    @Override protected void onPause() { super.onPause(); log("onPause"); }
+    @Override protected void onStop() { super.onStop(); log("onStop"); }
+    @Override protected void onRestart() { super.onRestart(); log("onRestart"); }
+    @Override protected void onDestroy() { super.onDestroy(); log("onDestroy"); }
+    void log(String s) {
+        Log.d("LIFE", s);
+        Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
     }
 }
