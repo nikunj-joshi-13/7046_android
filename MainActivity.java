@@ -14,5 +14,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         setContentView(R.layout.activity_main);
+        findViewById(R.id.s).setOnClickListener(v -> {
+            Toast.makeText(this, ((EditText) findViewById(R.id.e)).getText().toString(), Toast.LENGTH_SHORT).show();
+        });
     }
 }
